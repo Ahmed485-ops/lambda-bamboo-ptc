@@ -107,8 +107,9 @@ def get_location_by_id(
     # Données mockées temps réel
     mock_location = LocationModel(
         id=location_id,
-        power=create_mock_measure(23.5),
+        grid_power=create_mock_measure(23.5),
         aggregated_power=create_mock_measure(20.1),
+        local_generated_power=create_mock_measure(-3.4),
         assets=[
             AssetModel(
                 id="chiller-001",

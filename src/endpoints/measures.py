@@ -61,8 +61,9 @@ def get_measures_by_location(
     # Données mockées historiques
     mock_history = LocationHistoryModel(
         id=location_id,
-        power=create_mock_measure_series(23.5, num_points),
+        grid_power=create_mock_measure_series(23.5, num_points),
         aggregated_power=create_mock_measure_series(20.1, num_points),
+        local_generated_power=create_mock_measure_series(-3.4, num_points),
         assets=[
             AssetHistoryModel(
                 id="chiller-001",

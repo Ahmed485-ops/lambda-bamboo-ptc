@@ -91,8 +91,9 @@ class AssetModel(BaseModel):
 class LocationModel(BaseModel):
     """Données temps réel d'une location"""
     id: str
-    power: Optional[MeasureModel] = Field(None, description="A positive number for consumption, a negative value for injection. In kW")
+    grid_power: Optional[MeasureModel] = Field(None, description="A positive number for consumption, a negative value for injection. In kW")
     aggregated_power: Optional[MeasureModel] = Field(None, description="A positive number for consumption, a negative value for injection. In kW")
+    local_generated_power: Optional[MeasureModel] = Field(None, description="A positive number for consumption, a negative value for injection. In kW")
     assets: List[AssetModel]
 
 
@@ -132,8 +133,9 @@ class AssetHistoryModel(BaseModel):
 class LocationHistoryModel(BaseModel):
     """Données historiques d'une location"""
     id: str
-    power: Optional[List[MeasureModel]] = Field(None, description="A positive number for consumption, a negative value for injection. In kW")
+    grid_power: Optional[List[MeasureModel]] = Field(None, description="A positive number for consumption, a negative value for injection. In kW")
     aggregated_power: Optional[List[MeasureModel]] = Field(None, description="A positive number for consumption, a negative value for injection. In kW")
+    local_generated_power: Optional[List[MeasureModel]] = Field(None, description="A positive number for consumption, a negative value for injection. In kW")
     assets: List[AssetHistoryModel]
 
 

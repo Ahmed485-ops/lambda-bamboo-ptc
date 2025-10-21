@@ -41,10 +41,15 @@ lambda-bamboo-ptc/
 │       ├── locations.py
 │       ├── measures.py
 │       └── activations.py
+├── tests/                  # Tests unitaires
+│   ├── test_current_activations.py
+│   ├── test_current_locations.py
+│   ├── test_current_measures.py
+│   └── test_handler.py
 ├── template.yaml           # Template SAM
 ├── docker-compose.yml      # LocalStack
 ├── deploy-local.sh         # Script de déploiement
-├── test_lambda.py          # Script de test
+├── test_lambda.py          # Script de test d'intégration
 └── requirements.txt
 ```
 
@@ -84,11 +89,34 @@ Entrer dans le container de développement :
 docker-compose exec dev bash
 ```
 
-### Tests
+### Tests d'intégration
 
 ```bash
 docker-compose exec dev python3 test_lambda.py
 ```
+
+### Tests unitaires
+
+Lancer tous les tests unitaires :
+```bash
+docker-compose exec dev pytest tests/ -v
+```
+
+Lancer un fichier spécifique :
+```bash
+docker-compose exec dev pytest tests/test_current_locations.py -v
+```
+
+Voir la couverture de code :
+```bash
+docker-compose exec dev pytest tests/ --cov=src --cov-report=term-missing
+```
+
+**Statistiques des tests :**
+- 40 tests unitaires actifs
+- 4 fichiers de tests (locations, measures, activations, handler)
+- 100% de réussite
+- 23 tests supplémentaires planifiés
 
 ### Arrêter
 

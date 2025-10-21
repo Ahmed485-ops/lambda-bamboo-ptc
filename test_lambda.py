@@ -67,10 +67,29 @@ if __name__ == "__main__":
 
     # POST /activations
     test_endpoint("/activations", "POST", {
-        "location_id": "icepark-001",
-        "start_time": "2024-01-15T10:00:00Z",
-        "end_time": "2024-01-15T12:00:00Z",
-        "power_kw": 50.5
+        "locations": [{
+            "id": "icepark-001",
+            "activations": [],
+            "assets": [{
+                "id": "chiller-001",
+                "activations": [{
+                    "id": "activation-test-001",
+                    "requested_start_time": "2025-01-15T10:00:00Z",
+                    "requested_end_time": "2025-01-15T12:00:00Z",
+                    "setpoint": 7.0,
+                    "delta_setpoint": 0.5
+                }],
+                "circuits": [{
+                    "id": "circuit-s1",
+                    "activations": [{
+                        "id": "activation-test-002",
+                        "requested_start_time": "2025-01-15T10:00:00Z",
+                        "requested_end_time": "2025-01-15T12:00:00Z",
+                        "delta_setpoint": 1.0
+                    }]
+                }]
+            }]
+        }]
     })
 
     print("\n Tests terminés\n")
